@@ -1,0 +1,39 @@
+# Build directory
+build/
+build2/
+
+# Claude internal
+.claude/
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ImGui runtime
+imgui.ini
+
+# Playwright
+.playwright-cli/
+
+# Compiled objects (only in build dirs)
+*.o
+*.exe
+
+# Build artifacts in source tree (not 3D models)
+build/
+build2/
+**/CMakeFiles/
+**/*.dir/
