@@ -109,6 +109,23 @@ static glm::vec3 g_lightPos   = glm::vec3(2.0f, 2.0f, 4.0f);
 static glm::vec3 g_lightColor = glm::vec3(1.0f, 1.0f, 1.0f);
 
 // =============================================================================
+// 辅助: 重置所有参数到初始值
+// =============================================================================
+static void resetAll() {
+    g_camera.reset();
+    std::fill(g_weights.begin(), g_weights.end(), 0.0f);
+    g_renderMode = 0;
+    g_wireframe  = false;
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    g_ambient    = 0.55f;
+    g_specular   = 0.25f;
+    g_shininess  = 64.0f;
+    g_modelScale = 20.0f;
+    g_lightPos   = glm::vec3(2.0f, 2.0f, 4.0f);
+    g_lightColor = glm::vec3(1.0f, 1.0f, 1.0f);
+}
+
+// =============================================================================
 // 辅助: 按子串匹配设权重
 // =============================================================================
 static void setWeightsBySubstr(const std::vector<std::string>& names,
@@ -148,7 +165,7 @@ static void keyCallback(GLFWwindow* win, int key, int, int act, int) {
     if (ImGui::GetIO().WantCaptureKeyboard) return;
     if (act != GLFW_PRESS) return;
     switch (key) {
-    case GLFW_KEY_R:      g_camera.reset(); break;
+    case GLFW_KEY_R:      resetAll(); break;
     case GLFW_KEY_ESCAPE: glfwSetWindowShouldClose(win, GLFW_TRUE); break;
     case GLFW_KEY_1:      g_renderMode = 0; break;
     case GLFW_KEY_2:      g_renderMode = 1; break;
@@ -331,7 +348,7 @@ static void renderUI() {
     ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.3f, 1.0f), "—— 预设表情 ——");
     ImGui::Spacing();
 
-    if (ImGui::Button("重置", ImVec2(90, 32))) g_weights.assign(g_weights.size(), 0.0f);
+    if (ImGui::Button("重置", ImVec2(90, 32))) resetAll();
     ImGui::SameLine();
     if (ImGui::Button("微笑", ImVec2(90, 32)))
         setWeightsBySubstr(g_exprNames, {{"mouthSmileLeft",1.0f},{"mouthSmileRight",1.0f},{"cheekSquintLeft",0.4f},{"cheekSquintRight",0.4f}});
@@ -423,7 +440,7 @@ static void renderUI() {
     ImGui::Text("顶点: %zu | 三角面: %zu | 表情数: %zu",
                 g_baseMesh.vertices.size(), g_baseMesh.indices.size() / 3, g_exprNames.size());
     ImGui::Text("帧率: %.1f", ImGui::GetIO().Framerate);
-    ImGui::TextWrapped("操作: 左键拖拽=旋转 | 右键/滚轮=缩放 | 1/2/3=渲染模式 | Tab=线框 | R=重置视角");
+    ImGui::TextWrapped("操作: 左键拖拽=旋转 | 右键/滚轮=缩放 | 1/2/3=渲染模式 | Tab=线框 | R=重置全部");
 
     ImGui::End();
     ImGui::Render();
