@@ -90,6 +90,21 @@ cd build && ./BlendShapeFaceSystem.exe
 
 ---
 
+## 模型资产
+
+本项目使用的 52 个 ARKit 人脸 BlendShape OBJ 模型来自开源仓库：
+
+**[suchipi/arkit-face-blendshapes](https://github.com/suchipi/arkit-face-blendshapes)**
+
+位于仓库 `src/models/` 目录下，包含：
+
+- `Neutral.obj` — 基础中性脸（1220 顶点，2304 三角面）
+- 51 个表情目标 OBJ — 涵盖眼睛、眉毛、嘴部、脸颊、鼻子、下颚共 6 个区域
+
+所有模型共享完全一致的拓扑结构，符合 ARKit 标准 52 通道 BlendShape 规范。
+
+---
+
 ## 核心原理
 
 ### 渲染公式
