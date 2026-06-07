@@ -13,6 +13,7 @@
 #   cmake --build build --config Release
 # =============================================================================
 cmake_minimum_required(VERSION 3.20)
+cmake_policy(VERSION 3.20)
 project(BlendShapeFaceSystem
     VERSION 1.0.0
     DESCRIPTION "GPU-based facial BlendShape system using OpenGL 4.3 SSBO"
